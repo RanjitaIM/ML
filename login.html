@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Breast Cancer Detection</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at left, rgba(255, 255, 255, 0.32), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(112, 168, 255, 0.16), transparent 22%),
+                  linear-gradient(135deg, #0b152d, #1a3b70);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #eef4ff;
+    }
+    .page-shell {
+      width: min(100%, 1020px);
+      padding: 24px;
+    }
+    .glass-card {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      border-radius: 34px;
+      overflow: hidden;
+      background: rgba(19, 43, 78, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+    }
+    .panel-left,
+    .panel-right {
+      padding: 42px 40px;
+    }
+    .panel-left {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border-right: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .panel-left h2 {
+      margin: 0;
+      font-size: clamp(2rem, 2.3vw, 2.6rem);
+      color: #ffffff;
+    }
+    .panel-left p {
+      margin: 0;
+      line-height: 1.8;
+      color: rgba(236, 241, 255, 0.78);
+    }
+    .panel-left .btn-home {
+      width: fit-content;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .panel-left .btn-home:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .panel-right h4 {
+      margin-bottom: 8px;
+      color: #f8fbff;
+    }
+    .panel-right p {
+      margin-bottom: 28px;
+      color: rgba(235, 241, 255, 0.78);
+    }
+    .form-control {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.09);
+      color: #eef4ff;
+      padding: 16px 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .form-group label {
+      color: rgba(241, 247, 255, 0.85);
+      font-weight: 600;
+    }
+    .btn-submit {
+      border-radius: 999px;
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #79d2ff, #4b6ff8);
+      border: none;
+      color: #08234f;
+      font-weight: 700;
+      box-shadow: 0 18px 30px rgba(32, 108, 255, 0.2);
+    }
+    .btn-submit:hover {
+      opacity: 0.95;
+    }
+    .small-text {
+      color: rgba(239, 244, 255, 0.75);
+    }
+    .message-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid rgba(121, 210, 255, 0.95);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      color: #f1f6ff;
+    }
+    .link-inline a {
+      color: #a9d8ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .link-inline a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .glass-card {
+        grid-template-columns: 1fr;
+      }
+      .panel-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.16);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="glass-card">
+      <div class="panel-left">
+        <h2>Welcome Back</h2>
+        <p>Login to continue to your Breast Cancer Detection dashboard and access prediction features quickly.</p>
+        <a href="{{ url_for('register') }}" class="btn-home">Create an account</a>
+      </div>
+      <div class="panel-right">
+        <div class="mb-4">
+          <h4>Sign in</h4>
+          <p class="small-text">Enter your credentials below to access your account.</p>
+        </div>
+        {% if login_text %}
+        <div class="message-box">{{ login_text }}</div>
+        {% endif %}
+        <form action="{{ url_for('login') }}" method="post">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input id="email" type="email" class="form-control" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" class="form-control" name="password" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn-submit">Login</button>
+        </form>
+        <p class="mt-4 small-text link-inline">Don’t have an account? <a href="{{ url_for('register') }}">Register now</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
